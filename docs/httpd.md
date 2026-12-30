@@ -7,7 +7,13 @@
 ## 使い方
 
 ```sh
-httpd/httpd --port=8080 --debug httpd/docroot
+$ make run
+```
+
+ビルドしてから、次のコマンドで 8080 番ポートのサーバーを起動します。
+
+```sh
+build/httpd/httpd --port=8080 --debug httpd/docroot
 ```
 
 デフォルトのポートは 80 です。特権がない環境では `--port` で別のポートを指定します。
