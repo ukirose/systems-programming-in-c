@@ -14,9 +14,12 @@ OBJS  = $(HTTPD_OBJS) $(MYLIBC_OBJS)
 TESTS = $(BUILD)/mylibc/tests/test_my_string $(BUILD)/mylibc/tests/test_my_malloc \
         $(BUILD)/mylibc/tests/test_my_snprintf
 
-.PHONY: all test clean
+.PHONY: all run test clean
 
 all: $(TARGET) $(CGI)
+
+run: all
+	$(TARGET) --port=8080 --debug httpd/docroot
 
 $(TARGET): $(OBJS) | $(BUILD)/httpd
 	$(CC) $(CFLAGS) -o $@ $(OBJS)
